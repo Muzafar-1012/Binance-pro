@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Binance Pro | Crypto Dashboard</title>
+    <!-- External CSS (separate) -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts + Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Modern Navbar -->
+        <div class="navbar">
+            <div class="logo-area">
+                <i class="fab fa-bitcoin logo-icon"></i>
+                <span class="logo-text">Binance Pro</span>
+                <div class="badge-pro">TRADE • EARN • GROW</div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Markets</a>
+                <a href="#">Trade</a>
+                <a href="#">Futures</a>
+                <a href="#">Earn</a>
+                <a href="#">NFT</a>
+            </div>
+            <div class="user-area">
+                <i class="fas fa-bell" style="color: #848E9C; font-size: 20px; cursor: pointer;"></i>
+                <div class="user-icon"><i class="fas fa-user-astronaut" style="font-size: 20px; color: var(--accent-gold);"></i></div>
+            </div>
+        </div>
+
+        <!-- Stats Cards (dynamic) -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-title"><i class="fas fa-globe"></i> Total Market Cap</div>
+                <div class="stat-value" id="totalMarketCap">$2.41T</div>
+                <div class="stat-change positive" id="marketCapChange"><i class="fas fa-arrow-up"></i> +3.42%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title"><i class="fas fa-chart-line"></i> 24h Volume</div>
+                <div class="stat-value" id="totalVolume">$68.2B</div>
+                <div class="stat-change positive"><i class="fas fa-arrow-up"></i> +12.5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title"><i class="fab fa-btc"></i> BTC Dominance</div>
+                <div class="stat-value" id="btcDominance">51.2%</div>
+                <div class="stat-change negative"><i class="fas fa-arrow-down"></i> 0.8%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title"><i class="fas fa-fire"></i> Fear & Greed</div>
+                <div class="stat-value" id="fearGreed">68</div>
+                <div class="stat-change positive">Greed</div>
+            </div>
+        </div>
+
+        <!-- Main Panel: Chart + Market Overview -->
+        <div class="dashboard-panels">
+            <div class="panel">
+                <div class="panel-title">
+                    <span><i class="fas fa-chart-simple" style="margin-right: 8px; color: var(--accent-gold);"></i> BTC/USDT Price Chart</span>
+                    <span class="title-badge">24h change: <span id="btcChangeHeader" class="positive">+2.4%</span></span>
+                </div>
+                <canvas id="btcChart" width="400" height="200" style="width:100%; max-height:280px"></canvas>
+                <div style="margin-top: 18px; display: flex; justify-content: space-between;">
+                    <div><span style="color: var(--text-secondary);">Current Price:</span> <strong id="currentBtcPrice">$67,245</strong></div>
+                    <div><span style="color: var(--text-secondary);">24h High:</span> $68,120 <span style="color: var(--text-secondary); margin-left: 12px;">Low:</span> $65,980</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span><i class="fas fa-coins" style="margin-right: 8px; color: var(--accent-gold);"></i> Top Cryptocurrencies</span>
+                    <button id="refreshPricesBtn" class="btn-gold" style="padding: 5px 14px; font-size: 12px;"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+                <div class="market-table-wrapper">
+                    <table class="market-table" id="cryptoTable">
+                        <thead>
+                            <tr><th>Asset</th><th>Price (USD)</th><th>24h Change</th><th>24h Volume</th></tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- dynamic js content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            <i class="fas fa-charging-station"></i> Real-time simulated market data | Professional crypto dashboard inspired by Binance
+        </div>
+    </div>
+
+    <!-- External JavaScript (separate) -->
+    <script src="script.js"></script>
+</body>
+</html>
